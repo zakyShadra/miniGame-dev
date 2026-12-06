@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import ThemeToggle from "./ThemeToggle.vue";
 
-defineEmits<{ pick: ["puzzle" | "chess" | "naval" | "frog"] }>();
+defineEmits<{ pick: ["puzzle" | "chess" | "naval" | "frog" | "blocade"] }>();
 </script>
 
 <template>
@@ -69,6 +69,19 @@ defineEmits<{ pick: ["puzzle" | "chess" | "naval" | "frog"] }>();
           <span class="block font-display text-xl font-bold text-ink">Katak Penyihir</span>
           <span class="mt-0.5 block text-sm text-muted">
             Lompat dan ayunkan lidah melewati bengkel penyihir.
+          </span>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="flex flex-1 items-center gap-4 rounded-2xl bg-surface-1 p-6 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
+        @click="$emit('pick', 'blocade')"
+      >
+        <img src="/icons/blocade.svg" alt="" class="h-12 w-12 shrink-0" />
+        <span>
+          <span class="block font-display text-xl font-bold text-ink">Blocade</span>
+          <span class="mt-0.5 block text-sm text-muted">
+            Balapan ke mahkota di tengah, halangi lawan pakai blokade.
           </span>
         </span>
       </button>

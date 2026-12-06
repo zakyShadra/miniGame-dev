@@ -5,6 +5,7 @@ import { useRoomStore } from "./stores/room";
 import { useChessStore } from "./games/chess/stores/chess";
 import { useNavalStore } from "./games/naval/stores/naval";
 import { useFrogStore } from "./games/frog/stores/frog";
+import { useBlocadeStore } from "./games/blocade/stores/blocade";
 import BoardCanvas from "./components/BoardCanvas.vue";
 import ChatBox from "./components/ChatBox.vue";
 import GameHeader from "./components/GameHeader.vue";
@@ -16,6 +17,7 @@ import RoomPanel from "./components/RoomPanel.vue";
 import ChessGame from "./games/chess/components/ChessGame.vue";
 import NavalGame from "./games/naval/components/NavalGame.vue";
 import FrogGame from "./games/frog/components/FrogGame.vue";
+import BlocadeGame from "./games/blocade/components/BlocadeGame.vue";
 import { loadImageSize } from "./lib/images";
 
 const store = useGameStore();
@@ -23,12 +25,13 @@ const room = useRoomStore();
 const chessStore = useChessStore();
 const navalStore = useNavalStore();
 const frogStore = useFrogStore();
+const blocadeStore = useBlocadeStore();
 const inRoom = computed(() => room.status === "connected");
 
 // Layar utama: pemilih game, puzzle, catur, naval, atau katak.
-const screen = ref<"home" | "puzzle" | "chess" | "naval" | "frog">("home");
+const screen = ref<"home" | "puzzle" | "chess" | "naval" | "frog" | "blocade">("home");
 
-function pickGame(game: "puzzle" | "chess" | "naval" | "frog") {
+function pickGame(game: "puzzle" | "chess" | "naval" | "frog" | "blocade") {
   screen.value = game;
 }
 
@@ -44,6 +47,11 @@ function exitNaval() {
 
 function exitFrog() {
   frogStore.toSetup();
+  screen.value = "home";
+}
+
+function exitBlocade() {
+  blocadeStore.toSetup();
   screen.value = "home";
 }
 
@@ -131,6 +139,7 @@ async function playAgainSame() {
   <ChessGame v-else-if="screen === 'chess'" @exit="exitChess" />
   <NavalGame v-else-if="screen === 'naval'" @exit="exitNaval" />
   <FrogGame v-else-if="screen === 'frog'" @exit="exitFrog" />
+  <BlocadeGame v-else-if="screen === 'blocade'" @exit="exitBlocade" />
   <template v-else>
   <div
     v-if="store.status === 'lobby'"
